@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarjetas PARA!</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      background: #1e1e2e;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      cursor: pointer;
+    }
+
+    .card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 600px;
+      min-height: 350px;
+      border-radius: 24px;
+      padding: 40px 30px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .card-text {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #2b2b36;
+      line-height: 1.3;
+    }
+
+    @media (max-width: 600px) {
+      .card-text {
+        font-size: 1.6rem;
+      }
+      .card {
+        min-height: 280px;
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body onclick="nextCard()">
+
+  <div class="card" id="card">
+    <div class="card-text" id="cardText">Tocá la pantalla para empezar</div>
+  </div>
+
+  <script>
+    const consignas = [
+      // Clásicos
+      "Nombre masculino", "Nombre femenino", "Animal", "País", "Ciudad", "Provincia", "Comida", "Bebida", "Fruta", "Verdura", "Flor", "Color", "Profesión", "Objeto", "Marca", "Marca de celular", "Marca de ropa", "Película", "Serie", "Canción", "Cantante", "Actor/actriz", "Personaje ficticio", "Videojuego", "Deporte", "Instrumento musical",
+      
+      // Situaciones / Cosas
+      "Características del género femenino", "Características del género masculino", "Algo que da miedo", "Algo que da vergüenza", "Algo que llevarías a una isla desierta", "Algo que no debería faltar en una fiesta", "Algo que encontrás en una mochila", "Algo que hay en una casa", "Algo que hay en una escuela", "Algo que se puede romper", "Algo que huele mal", "Algo que hace ruido", "Algo que puede ser peligroso", "Algo que te hace feliz", "Algo que te hace enojar", "Algo que te da sueño", "Algo que te llevarías de viaje", "Algo que nunca regalarías", "Algo que comprarías si fueras millonario", "Algo que esconderías", "Algo que no le prestarías a nadie", "Algo que harías un domingo",
+
+      // Propiedades / Lugares
+      "Algo que vuela", "Algo que brilla", "Algo que se derrite", "Algo que flota", "Algo que tiene ruedas", "Algo que se encuentra en el cielo", "Algo que se encuentra debajo del agua", "Algo que podés encontrar en un hospital", "Algo que podés encontrar en un supermercado", "Algo que podés encontrar en un baño", "Algo que podés encontrar en una cocina", "Algo que podés encontrar en una plaza", "Algo que se usa para limpiar", "Algo que se usa para estudiar", "Algo que se usa para cocinar", "Algo que se usa para viajar",
+
+      // Humor / Graciosos
+      "Excusa para llegar tarde", "Excusa para faltar a la escuela", "Algo que diría una abuela", "Algo que diría un profesor", "Algo que no querés escuchar de un médico", "Algo que NO querés encontrar debajo de tu cama", "Algo que llevarías a una cita", "Algo que arruinaría una primera cita", "Algo que harías si fueras invisible", "Algo que harías si fueras famoso", "Algo que harías con un millón de pesos", "Algo que nunca harías por dinero", "Algo que te llevarías a un apocalipsis", "Algo que sería terrible como regalo", "Algo que sería horrible tener de vecino", "Algo que no querés que vea tu mamá", "Algo que te hace quedar mal", "Algo que podés decir en una fiesta y en un velorio 💀",
+
+      // Pop / Cultura
+      "Película de terror", "Película animada", "Película romántica", "Serie de Netflix", "Personaje de Disney", "Personaje de Marvel", "Personaje de anime", "Personaje de videojuegos", "Superhéroe", "Villano", "Banda musical", "Solista", "Canción de amor", "Canción para bailar", "Canción triste", "Canción que todo el mundo conoce", "Famoso/a", "Influencer", "Youtuber", "Actor/actriz", "Director/a de cine",
+
+      // Argentinos
+      "Comida argentina", "Provincia argentina", "Ciudad argentina", "Club de fútbol", "Jugador de fútbol", "Personaje famoso argentino", "Marca argentina", "Lugar de Argentina", "Algo que comprás en un kiosco", "Algo que comés en una merienda", "Algo que llevás al mate", "Algo que hay en una plaza", "Algo que escuchás en una cancha", "Algo que se grita en un partido", "Algo típico de un argentino"
+    ];
+
+    let availableCards = [...consignas];
+
+    function nextCard() {
+      if (availableCards.length === 0) {
+        availableCards = [...consignas];
+      }
+
+      const randomIndex = Math.floor(Math.random() * availableCards.length);
+      const selectedConsigna = availableCards.splice(randomIndex, 1)[0];
+      
+      const card = document.getElementById("card");
+      
+      // Animación al hacer clic
+      card.style.transform = "scale(0.95)";
+      card.style.opacity = "0.7";
+      
+      setTimeout(() => {
+        document.getElementById("cardText").innerText = selectedConsigna;
+        card.style.transform = "scale(1)";
+        card.style.opacity = "1";
+      }, 100);
+    }
+
+    // Permitir cambiar con la tecla Espacio o Flecha Derecha
+    document.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' || e.code === 'ArrowRight') {
+        nextCard();
+      }
+    });
+  </script>
+</body>
+</html>
